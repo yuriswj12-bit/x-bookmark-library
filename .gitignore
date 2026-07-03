@@ -1,0 +1,13 @@
+# Local/private data generated from a personal X export
+work/
+outputs/
+*.csv
+*cache*.json
+__pycache__/
+*.pyc
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

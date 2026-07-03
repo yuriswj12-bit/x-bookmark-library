@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X 书签库</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <section class="brand">
+          <div class="brand-mark">X</div>
+          <div>
+            <h1>X 书签库</h1>
+            <p>私人推特书签整理</p>
+          </div>
+        </section>
+
+        <section class="controls" aria-label="书签控制">
+          <div class="search-wrap">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="搜索正文、账号、标签" autocomplete="off" />
+          </div>
+          <select id="themeFilter" aria-label="主题筛选"></select>
+          <button id="addBtn" class="primary-btn" type="button">添加</button>
+        </section>
+      </header>
+
+      <section class="stats-row" aria-label="统计">
+        <article>
+          <span id="totalCount">0</span>
+          <p>总书签</p>
+        </article>
+        <article>
+          <span id="visibleCount">0</span>
+          <p>当前筛选</p>
+        </article>
+        <article>
+          <span id="mediaCount">0</span>
+          <p>含媒体</p>
+        </article>
+        <article>
+          <span id="mentorCount">0</span>
+          <p>重点作者</p>
+        </article>
+      </section>
+
+      <section id="listView" class="workspace list-view">
+        <div id="bookmarkList" class="bookmark-list"></div>
+      </section>
+    </main>
+
+    <section id="modalBackdrop" class="modal-backdrop hidden">
+      <form id="bookmarkForm" class="modal">
+        <header>
+          <h2>添加书签</h2>
+          <button id="closeModalBtn" class="icon-btn" type="button" aria-label="关闭">×</button>
+        </header>
+        <label>
+          原文链接
+          <input id="formUrl" type="url" placeholder="https://x.com/..." required />
+        </label>
+        <label>
+          正文
+          <textarea id="formText" rows="5" placeholder="粘贴推文内容或你的摘要" required></textarea>
+        </label>
+        <div class="form-grid">
+          <label>
+            账号
+            <input id="formHandle" type="text" placeholder="screen_name" required />
+          </label>
+          <label>
+            名称
+            <input id="formName" type="text" placeholder="显示名称" />
+          </label>
+        </div>
+        <label>
+          主题
+          <select id="formTheme"></select>
+        </label>
+        <label>
+          备注
+          <input id="formNote" type="text" placeholder="为什么值得收藏" />
+        </label>
+        <footer>
+          <button class="ghost-btn" id="resetLocalBtn" type="button">清空本地改动</button>
+          <button class="primary-btn" type="submit">保存</button>
+        </footer>
+      </form>
+    </section>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="./bookmarks-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
